@@ -107,8 +107,33 @@ local Shell = {}
 local Proto = {}
 Proto.__index = Proto
 
+Shell.Interface = {
+    Library = core,
+    SaveManager = store,
+    ThemeManager = theme,
+}
+
+function Shell.mount(name)
+    if type(name) ~= "string" or name == "" then
+        return false
+    end
+    if type(getgenv) ~= "function" then
+        return false
+    end
+    local env = getgenv()
+    if type(env) ~= "table" then
+        return false
+    end
+    env[name] = Shell
+    return true
+end
+
 function Shell.open(cfg)
     cfg = cfg or {}
+
+    if cfg.name then
+        Shell.mount(cfg.name)
+    end
 
     local root = core:CreateWindow({
         Title = cfg.title or "Menu",
