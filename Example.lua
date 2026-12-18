@@ -1,4 +1,4 @@
-local repo = "https://raw.githubusercontent.com/StarLight-scrpit/Obsidian-UI-Modded/main/"
+local repo = "https://raw.githubusercontent.com/StatLight-Team/Obsidian/main/"
 local repoCacheKey = tostring(os.time())
 local function RepoAsset(Path)
     return repo .. Path .. "?v=" .. repoCacheKey
